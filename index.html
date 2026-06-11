@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>CabaiCare - Sistem Pakar Gagal Panen Cabai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="splash" id="splashScreen">
+    <div class="splash-card">
+        <div class="splash-icon">
+            <i class="fas fa-pepper-hot"></i>
+            <i class="fas fa-leaf"></i>
+        </div>
+        <h1>Cabai<span>Care</span></h1>
+        <p>Sistem Pakar Mitigasi Krisis Gagal Panen Cabai</p>
+        <div class="badge-splash">
+            <span><i class="fas fa-microchip"></i> Forward Chaining</span>
+            <span><i class="fas fa-chart-line"></i> Diagnosa Real-time</span>
+        </div>
+        <div class="loading-container" id="loadingContainer">
+            <div class="spinner-ring"></div>
+            <div class="loader-progress">
+                <div class="loader-progress-fill" id="loadingFill"></div>
+            </div>
+            <div class="loading-text">
+                Mengaktifkan Sistem Pakar
+                <span class="loading-dots">
+                    <span>.</span><span>.</span><span>.</span>
+                </span>
+            </div>
+        </div>
+        <button class="btn-mulai" id="btnMulaiSistem"><i class="fas fa-play"></i> Mulai Sekarang</button>
+    </div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-pepper-hot"></i>
+                <span>CabaiCare</span>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active" data-page="beranda">
+                    <i class="fas fa-home"></i> <span>Beranda</span>
+                </a>
+                <a href="#" class="nav-link" data-page="info">
+                    <i class="fas fa-info-circle"></i> <span>Info Gejala</span>
+                </a>
+                <a href="#" class="nav-link" data-page="diagnosa">
+                    <i class="fas fa-stethoscope"></i> <span>Diagnosa</span>
+                </a>
+                <a href="#" class="nav-link" data-page="tentang">
+                    <i class="fas fa-users"></i> <span>Tentang</span>
+                </a>
+                <a href="#" id="riwayatBtn">
+                    <i class="fas fa-history"></i> <span>Riwayat</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- BERANDA -->
+        <section id="berandaSection" class="page-section">
+            <div class="jumbotron">
+                <div class="container">
+                    <div class="jumbotron-content">
+                        <div class="jumbotron-badge">SISTEM PAKAR TERPERCAYA</div>
+                        <h1>Diagnosa Dini & <span>Solusi Tepat</span></h1>
+                        <p>Untuk Gagal Panen Cabai</p>
+                        <button class="btn-kembali" id="btnKembaliAwal">
+                            <i class="fas fa-home"></i> Kembali ke Awal
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-text">
+                        <div class="hero-badge">MITIGASI KRISIS</div>
+                        <h1>Atasi <span>Gagal Panen Cabai</span> dengan Cepat</h1>
+                        <p>Sistem Pakar berbasis <strong>Forward Chaining</strong> membantu petani mendiagnosa penyakit tanaman cabai dan mendapatkan solusi mitigasi dengan tingkat keyakinan hingga <strong>100%</strong>.</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <span class="stat-number">10+</span>
+                                <span class="stat-label">Gejala Terdeteksi</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Keyakinan Maks</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Siap Membantu</span>
+                            </div>
+                        </div>
+                        <button class="btn-diagnosa-sekarang" id="keDiagnosaBtn">
+                            <i class="fas fa-stethoscope"></i> Mulai Diagnosa Sekarang
+                        </button>
+                    </div>
+                    <div class="hero-icon">
+                        <div class="floating-icon">
+                            <i class="fas fa-pepper-hot"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFO GEJALA -->
+        <section id="infoSection" class="page-section bg-alternatif">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge-wrapper">
+                        <span class="section-badge">PANDUAN GEJALA</span>
+                    </div>
+                    <h2>Katalog Gejala Tanaman Cabai</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">Identifikasi 10 indikasi utama gangguan pada tanaman cabai</p>
+                </div>
+                <div class="info-grid" id="infoGejalaGrid"></div>
+            </div>
+        </section>
+
+        <!-- DIAGNOSA (tanpa upload foto) -->
+        <section id="diagnosaSection" class="page-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge-wrapper">
+                        <span class="section-badge">DIAGNOSA MANDIRI</span>
+                    </div>
+                    <h2>Deteksi Dini Penyakit Cabai</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">Konsultasi online untuk mengetahui penyakit dan solusi penanganannya</p>
+                </div>
+                <div class="diagnosa-container">
+                    <div class="gejala-panel">
+                        <div class="panel-header">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Pilih Gejala yang Muncul</h3>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchGejala" placeholder="Cari gejala...">
+                        </div>
+                        <div class="gejala-list" id="gejalaList"></div>
+                        <div class="info-terpilih" id="infoTerpilih">
+                            <i class="fas fa-check-circle"></i> Belum ada gejala terpilih
+                        </div>
+                        <div class="tombol-group">
+                            <button class="btn-diagnosa" id="btnDiagnosa" disabled>
+                                <i class="fas fa-stethoscope"></i> Analisis
+                            </button>
+                            <button class="btn-reset" id="btnReset">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                            <button class="btn-pilih-semua" id="btnSelectAll">
+                                <i class="fas fa-check-double"></i> Semua
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hasil-panel">
+                        <div class="panel-header">
+                            <i class="fas fa-square-poll-vertical"></i>
+                            <h3>Hasil Diagnosa & Rekomendasi</h3>
+                        </div>
+                        <div class="confidence-box">
+                            <div class="confidence-header">
+                                <span><i class="fas fa-chart-bar"></i> Tingkat Keyakinan</span>
+                                <span class="confidence-value" id="confValue">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="confFill"></div>
+                            </div>
+                            <div class="confidence-desc" id="confDesc">
+                                <i class="fas fa-info-circle"></i> Pilih gejala untuk memulai diagnosa
+                            </div>
+                        </div>
+                        <div class="rekomendasi-box" id="rekomendasiBox">
+                            <div class="kosong">
+                                <i class="fas fa-seedling"></i>
+                                <p>Hasil rekomendasi akan muncul di sini</p>
+                            </div>
+                        </div>
+                        <button class="btn-cetak" id="btnCetak">
+                            <i class="fas fa-print"></i> Cetak Laporan PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG / FITUR -->
+        <section id="tentangSection" class="page-section bg-alternatif">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge-wrapper">
+                        <span class="section-badge">LAYANAN UNGGULAN</span>
+                    </div>
+                    <h2>Fitur & Keunggulan CabaiCare</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">Sistem pakar berbasis Forward Chaining untuk perlindungan tanaman cabai Anda</p>
+                </div>
+                <div class="fitur-grid">
+                    <div class="fitur-card">
+                        <div class="fitur-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Diagnosa Cepat</h3>
+                        <p>Hasil diagnosa instan dalam hitungan detik setelah gejala ditentukan</p>
+                    </div>
+                    <div class="fitur-card">
+                        <div class="fitur-icon"><i class="fas fa-percent"></i></div>
+                        <h3>Akurasi Tinggi</h3>
+                        <p>Tingkat keyakinan akurat sesuai aturan pakar pertanian</p>
+                    </div>
+                    <div class="fitur-card">
+                        <div class="fitur-icon"><i class="fas fa-print"></i></div>
+                        <h3>Cetak Hasil</h3>
+                        <p>Ekspor laporan resmi untuk arsip penanganan mandiri</p>
+                    </div>
+                    <div class="fitur-card">
+                        <div class="fitur-icon"><i class="fas fa-history"></i></div>
+                        <h3>Riwayat Diagnosa</h3>
+                        <p>Rekam medis tersimpan otomatis di browser</p>
+                    </div>
+                    <div class="fitur-card">
+                        <div class="fitur-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Analisis Real-time</h3>
+                        <p>Evaluasi gejala dinamis dengan hasil instan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-pepper-hot"></i> CabaiCare
+                </div>
+                <p>Sistem Pakar Penanganan Dini Ancaman Gagal Produksi Hortikultura Cabai</p>
+                <div class="footer-bottom">
+                    <p>© 2026 CabaiCare - Expert System | Program Studi PTI</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
